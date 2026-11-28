@@ -1,44 +1,30 @@
 # ThreatScope
 
-A phishing URL detector built with Python and Flask. ThreatScope is a work in progress. I'm extending it into an evasion lab: a tool that attacks my own detector with modified URLs, measures where it fails, and retrains it to close those gaps.
+A phishing URL detector built with Python, Flask and React. ThreatScope is a work in progress. I'm rebuilding the model on my own dataset and building an evasion lab that attacks the detector with modified URLs.
 
-## Current Features
+## What It Does
 
-- URL-based phishing detection through a Flask backend
-- Random Forest classifier trained on legitimate and phishing URL data
+- Extracts 12 signals from a URL: domain structure, HTTPS, URL length, and page link patterns
+- Scores each URL with a scikit-learn Random Forest and returns a risk score with flags explaining the result
+- Provides a Flask API and React components for URL scanning, plus a Levenshtein-distance check for brand lookalike domains
 
-## Evasion Lab (Planned)
+## Results So Far
 
-The goal is a before and after result, not another classifier.
+- About 95% test accuracy on the UCI Phishing Websites dataset
+- Tested on 30 live OpenPhish URLs, where it flagged only 2. The training data predates current free-hosting phishing pages, so the model misses them.
 
-1. Take phishing URLs the detector already catches
-2. Apply realistic URL-level changes to them, grouped into families:
-   - Host manipulation: free-host swaps, brand names in subdomains, subdomain depth, TLD swaps
-   - Lexical padding: path padding, keyword changes, hyphens
-   - Obfuscation: `@` userinfo tricks, IP or hex hosts, URL encoding, unusual ports, lookalike characters
-3. Score every variant with the same feature pipeline used in production
-4. Measure the evasion rate per technique and per family
-5. Retrain the detector on some families and test it on families it has not seen
-6. Compare the original and hardened models on evasion rate, false alarms on legitimate URLs, and recall on a fresh phishing feed
+## In Progress
 
-Holding out entire attack families is deliberate. If hardening only helps against techniques the model was trained on, it has memorised the generator rather than improved.
+- Rebuilding the model on my own dataset
+- Evasion lab: modify phishing URLs (lookalike characters, free-host subdomains, long paths, added keywords), measure which ones slip past the model, and retrain on them
 
 ## Limitations
 
-- Variants are assumed to remain phishing, but this cannot be proven. Only techniques seen in real phishing feeds are used.
-- URL-only models are easy to evade, so a high evasion rate is expected and is a finding, not a failure.
-- Hardening will trade some false alarms for recall, and both are reported.
-- Variants are only strings. They are never registered, resolved, or fetched. This is a research harness.
+Modified URLs are assumed to stay phishing, but this can't be proven. They are only strings and are never fetched or visited.
 
 ## Tech Stack
 
-- Python, Flask
-- scikit-learn, pandas, numpy
-- pytest
-
-## Status
-
-In development. The evasion lab is not built yet.
+Python, Flask, scikit-learn, React
 
 ## Author
 
