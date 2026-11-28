@@ -1,21 +1,24 @@
 # ThreatScope
 
-A phishing URL detector built with Python, Flask and React. ThreatScope is a work in progress. I'm rebuilding the model on my own dataset and building an evasion lab that attacks the detector with modified URLs.
+A phishing URL detector built with Python, Flask and React. ThreatScope is a work in progress. I'm rebuilding the model on my own dataset, and next I plan to build an evasion lab that attacks the detector with modified URLs.
 
 ## What It Does
 
 - Extracts 12 signals from a URL: domain structure, HTTPS, URL length, and page link patterns
-- Scores each URL with a scikit-learn Random Forest and returns a risk score with flags explaining the result
-- Provides a Flask API and React components for URL scanning, plus a Levenshtein-distance check for brand lookalike domains
+- Trains a scikit-learn Random Forest on those signals
+- Provides a Flask API that returns a risk score with flags, and React components for URL scanning, plus a Levenshtein-distance check for brand lookalike domains
 
 ## Results So Far
 
 - About 95% test accuracy on the UCI Phishing Websites dataset
-- Tested on 30 live OpenPhish URLs, where it flagged only 2. The training data predates current free-hosting phishing pages, so the model misses them.
+- Tested on 30 live OpenPhish URLs, where it marked only 2 as Suspicious and none as Phishing. This is likely because the training data predates current free-hosting phishing pages.
 
 ## In Progress
 
 - Rebuilding the model on my own dataset
+
+## Next
+
 - Evasion lab: modify phishing URLs (lookalike characters, free-host subdomains, long paths, added keywords), measure which ones slip past the model, and retrain on them
 
 ## Limitations
